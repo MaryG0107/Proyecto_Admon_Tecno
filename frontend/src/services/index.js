@@ -36,4 +36,10 @@ export const adminService = {
   detalleCliente: (id) => api.get(`/admin/clientes/${id}`).then(r => r.data),
   transacciones: (params = {}) => api.get('/admin/transacciones', { params }).then(r => r.data),
   registrarTransaccion: (data) => api.post('/admin/transacciones', data).then(r => r.data),
+  // Gestion de usuarios administrativos
+  usuarios: () => api.get('/admin/usuarios').then(r => r.data),
+  crearUsuario: (data) => api.post('/admin/usuarios', data).then(r => r.data),
+  actualizarUsuario: (id, data) => api.put(`/admin/usuarios/${id}`, data).then(r => r.data),
+  cambiarEstadoUsuario: (id, activo) =>
+    api.patch(`/admin/usuarios/${id}/estado`, { activo }).then(r => r.data),
 };

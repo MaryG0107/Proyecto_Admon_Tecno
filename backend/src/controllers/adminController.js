@@ -12,11 +12,6 @@ const { query, pool } = require('../config/database');
  * Registra una nueva venta o reparación
  * Calcula puntos automáticamente y actualiza saldo del cliente
  */
-
-
-
-
-
 const registrarTransaccion = async (req, res) => {
   const client = await pool.connect();
   try {
@@ -375,11 +370,251 @@ const listarTransacciones = async (req, res) => {
   }
 };
 
+/**
+ * GET /api/admin/usuarios
+ * Lista todos los usuarios administrativos
+ * Solo accesible para rol 'administrador'
+ */
+const listarUsuariosAdmin = async (req, res) => {
+  try {
+    // Solo administradores pueden ver la lista de usuarios admin
+    if (req.user.rol !== 'administrador') {
+      return res.status(403).json({
+        success: false,
+        message: 'Solo administradores pueden gestionar usuarios'
+      });
+    }
+
+    const result = await query(
+      `SELECT id, nombre, email, rol, activo, fecha_creacion, ultimo_acceso
+       FROM usuarios_admin
+       ORDER BY fecha_creacion DESC`
+    );
+
+    res.json({ success: true, total: result.rowCount, data: result.rows });
+  } catch (error) {
+    console.error('Error al listar usuarios admin:', error);
+    res.status(500).json({ success: false, message: 'Error al listar usuarios' });
+  }
+};
+
+/**
+ * POST /api/admin/usuarios
+ * Crea un nuevo usuario administrativo
+ * Solo accesible para rol 'administrador'
+ */
+const crearUsuarioAdmin = async (req, res) => {
+  try {
+    if (req.user.rol !== 'administrador') {
+      return res.status(403).json({
+        success: false,
+        message: 'Solo administradores pueden crear usuarios'
+      });
+    }
+
+    const { nombre, email, password, rol } = req.body;
+
+    // Validaciones
+    if (!nombre || !email || !password || !rol) {
+      return res.status(400).json({
+        success: false,
+        message: 'Todos los campos son obligatorios: nombre, email, password, rol'
+      });
+    }
+
+    if (!['administrador', 'tecnico', 'vendedor'].includes(rol)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Rol invalido. Debe ser: administrador, tecnico o vendedor'
+      });
+    }
+
+    if (password.length < 6) {
+      return res.status(400).json({
+        success: false,
+        message: 'La contrasena debe tener al menos 6 caracteres'
+      });
+    }
+
+    // Verificar que el email no exista
+    const existe = await query(
+      'SELECT id FROM usuarios_admin WHERE email = $1',
+      [email]
+    );
+    if (existe.rowCount > 0) {
+      return res.status(409).json({
+        success: false,
+        message: 'Ya existe un usuario con ese correo'
+      });
+    }
+
+    // Hashear contrasena
+    const bcrypt = require('bcryptjs');
+    const password_hash = await bcrypt.hash(password, 10);
+
+    // Insertar usuario
+    const result = await query(
+      `INSERT INTO usuarios_admin (nombre, email, password_hash, rol, activo)
+       VALUES ($1, $2, $3, $4, TRUE)
+       RETURNING id, nombre, email, rol, activo, fecha_creacion`,
+      [nombre, email, password_hash, rol]
+    );
+
+    res.status(201).json({
+      success: true,
+      message: `Usuario ${nombre} creado correctamente`,
+      data: result.rows[0]
+    });
+  } catch (error) {
+    console.error('Error al crear usuario admin:', error);
+    res.status(500).json({ success: false, message: 'Error al crear usuario' });
+  }
+};
+
+/**
+ * PUT /api/admin/usuarios/:id
+ * Actualiza un usuario administrativo (nombre, rol, contrasena opcional)
+ * Solo accesible para rol 'administrador'
+ */
+const actualizarUsuarioAdmin = async (req, res) => {
+  try {
+    if (req.user.rol !== 'administrador') {
+      return res.status(403).json({
+        success: false,
+        message: 'Solo administradores pueden modificar usuarios'
+      });
+    }
+
+    const { id } = req.params;
+    const { nombre, rol, password } = req.body;
+
+    // Verificar que el usuario exista
+    const existe = await query(
+      'SELECT id, rol FROM usuarios_admin WHERE id = $1',
+      [id]
+    );
+    if (existe.rowCount === 0) {
+      return res.status(404).json({ success: false, message: 'Usuario no encontrado' });
+    }
+
+    // No permitir que un admin se quite su propio rol de administrador
+    // (evitar bloquearse a si mismo del sistema)
+    if (parseInt(id) === req.user.id && rol && rol !== 'administrador') {
+      return res.status(400).json({
+        success: false,
+        message: 'No puedes cambiar tu propio rol de administrador'
+      });
+    }
+
+    // Construir update dinamico
+    const campos = [];
+    const valores = [];
+    let idx = 1;
+
+    if (nombre) {
+      campos.push(`nombre = $${idx++}`);
+      valores.push(nombre);
+    }
+    if (rol) {
+      if (!['administrador', 'tecnico', 'vendedor'].includes(rol)) {
+        return res.status(400).json({ success: false, message: 'Rol invalido' });
+      }
+      campos.push(`rol = $${idx++}`);
+      valores.push(rol);
+    }
+    if (password) {
+      if (password.length < 6) {
+        return res.status(400).json({
+          success: false,
+          message: 'La contrasena debe tener al menos 6 caracteres'
+        });
+      }
+      const bcrypt = require('bcryptjs');
+      const hash = await bcrypt.hash(password, 10);
+      campos.push(`password_hash = $${idx++}`);
+      valores.push(hash);
+    }
+
+    if (campos.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'No hay campos para actualizar'
+      });
+    }
+
+    valores.push(id);
+    const result = await query(
+      `UPDATE usuarios_admin SET ${campos.join(', ')}
+       WHERE id = $${idx}
+       RETURNING id, nombre, email, rol, activo`,
+      valores
+    );
+
+    res.json({
+      success: true,
+      message: 'Usuario actualizado correctamente',
+      data: result.rows[0]
+    });
+  } catch (error) {
+    console.error('Error al actualizar usuario admin:', error);
+    res.status(500).json({ success: false, message: 'Error al actualizar usuario' });
+  }
+};
+
+/**
+ * PATCH /api/admin/usuarios/:id/estado
+ * Activa o desactiva un usuario administrativo (en vez de eliminar)
+ * Solo accesible para rol 'administrador'
+ */
+const cambiarEstadoUsuarioAdmin = async (req, res) => {
+  try {
+    if (req.user.rol !== 'administrador') {
+      return res.status(403).json({
+        success: false,
+        message: 'Solo administradores pueden cambiar estado de usuarios'
+      });
+    }
+
+    const { id } = req.params;
+    const { activo } = req.body;
+
+    // No permitir auto-desactivarse
+    if (parseInt(id) === req.user.id && !activo) {
+      return res.status(400).json({
+        success: false,
+        message: 'No puedes desactivar tu propia cuenta'
+      });
+    }
+
+    const result = await query(
+      `UPDATE usuarios_admin SET activo = $1 WHERE id = $2
+       RETURNING id, nombre, email, rol, activo`,
+      [activo, id]
+    );
+
+    if (result.rowCount === 0) {
+      return res.status(404).json({ success: false, message: 'Usuario no encontrado' });
+    }
+
+    res.json({
+      success: true,
+      message: `Usuario ${activo ? 'activado' : 'desactivado'} correctamente`,
+      data: result.rows[0]
+    });
+  } catch (error) {
+    console.error('Error al cambiar estado:', error);
+    res.status(500).json({ success: false, message: 'Error al cambiar estado' });
+  }
+};
 
 module.exports = {
   registrarTransaccion,
   listarClientes,
   detalleCliente,
   obtenerMetricas,
-  listarTransacciones
+  listarTransacciones,
+  listarUsuariosAdmin,
+  crearUsuarioAdmin,
+  actualizarUsuarioAdmin,
+  cambiarEstadoUsuarioAdmin
 };

@@ -17,6 +17,7 @@ import DashboardAdmin from './pages/admin/DashboardAdmin';
 import ClientesAdmin from './pages/admin/ClientesAdmin';
 import TransaccionesAdmin from './pages/admin/TransaccionesAdmin';
 import NuevaVenta from './pages/admin/NuevaVenta';
+import UsuariosAdmin from './pages/admin/UsuariosAdmin';
 import LayoutAdmin from './components/LayoutAdmin';
 
 export default function App() {
@@ -44,6 +45,7 @@ export default function App() {
             <Route path="/admin/clientes" element={<ClientesAdmin />} />
             <Route path="/admin/transacciones" element={<TransaccionesAdmin />} />
             <Route path="/admin/nueva-venta" element={<NuevaVenta />} />
+            <Route path="/admin/usuarios" element={<UsuariosAdmin />} />
           </Route>
 
           {/* 404 */}

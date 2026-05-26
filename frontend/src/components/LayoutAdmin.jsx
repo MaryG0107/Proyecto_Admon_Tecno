@@ -16,6 +16,10 @@ export default function LayoutAdmin() {
     { to: '/admin/clientes', label: 'Clientes', icon: 'bi-people-fill' },
     { to: '/admin/transacciones', label: 'Transacciones', icon: 'bi-receipt' },
     { to: '/admin/nueva-venta', label: 'Nueva venta', icon: 'bi-plus-circle-fill' },
+    // Solo administradores ven gestion de usuarios
+    ...(usuario?.rol === 'administrador'
+      ? [{ to: '/admin/usuarios', label: 'Usuarios', icon: 'bi-person-badge-fill' }]
+      : []),
   ];
 
   return (
