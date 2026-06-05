@@ -100,7 +100,9 @@ app.use((err, req, res, next) => {
 // ============================================
 // INICIAR SERVIDOR
 // ============================================
-app.listen(PORT, () => {
+const { ejecutarMigraciones } = require('./config/migrations');
+
+app.listen(PORT, async () => {
   console.log('');
   console.log('🌸 ========================================');
   console.log('   FLORYCELL LOYAL - API Backend');
@@ -111,6 +113,13 @@ app.listen(PORT, () => {
   console.log(`🤖 IA Service: ${process.env.IA_SERVICE_URL || 'http://localhost:5001'}`);
   console.log('========================================');
   console.log('');
+
+  // Ejecutar migraciones automaticas (idempotentes)
+  try {
+    await ejecutarMigraciones();
+  } catch (err) {
+    console.error('Error en migraciones (continuando):', err.message);
+  }
 });
 
 module.exports = app;

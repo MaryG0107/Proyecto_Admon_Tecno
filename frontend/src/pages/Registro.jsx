@@ -7,7 +7,7 @@ export default function Registro() {
   const { registrar } = useAuth();
   const [datos, setDatos] = useState({
     nombre: '', apellido: '', email: '', telefono: '',
-    password: '', fecha_nacimiento: '',
+    password: '', fecha_nacimiento: '', codigo_referido: '',
     consentimiento_datos: false, consentimiento_marketing: false
   });
   const [error, setError] = useState('');
@@ -83,6 +83,20 @@ export default function Registro() {
             <input type="password" className="form-control" name="password"
               value={datos.password} onChange={handleChange}
               placeholder="Minimo 6 caracteres" required minLength={6} />
+          </div>
+
+          <div className="mb-3">
+            <label className="form-label small fw-bold">
+              <i className="bi bi-gift-fill text-warning"></i> Codigo de referido (opcional)
+            </label>
+            <input type="text" className="form-control" name="codigo_referido"
+              value={datos.codigo_referido}
+              onChange={(e) => setDatos({...datos, codigo_referido: e.target.value.toUpperCase()})}
+              placeholder="Ej: FLOR0001"
+              style={{fontFamily: 'monospace', letterSpacing: '2px'}} />
+            <small className="text-muted">
+              ¿Te invito un amigo? Ingresa su codigo y ambos ganan puntos extra
+            </small>
           </div>
 
           <div className="form-check mb-2">

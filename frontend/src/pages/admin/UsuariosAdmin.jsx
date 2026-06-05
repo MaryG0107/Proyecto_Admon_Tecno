@@ -6,7 +6,8 @@ import Loader from '../../components/Loader';
 const ROLES = {
   administrador: { label: 'Administrador', color: 'primary', icon: 'bi-shield-fill-check' },
   tecnico: { label: 'Tecnico', color: 'info', icon: 'bi-tools' },
-  vendedor: { label: 'Vendedor', color: 'success', icon: 'bi-shop' }
+  vendedor: { label: 'Vendedor', color: 'success', icon: 'bi-shop' },
+  contador: { label: 'Contador', color: 'warning', icon: 'bi-calculator' }
 };
 
 export default function UsuariosAdmin() {
@@ -68,7 +69,8 @@ export default function UsuariosAdmin() {
     activos: usuarios.filter(u => u.activo).length,
     administradores: usuarios.filter(u => u.rol === 'administrador' && u.activo).length,
     tecnicos: usuarios.filter(u => u.rol === 'tecnico' && u.activo).length,
-    vendedores: usuarios.filter(u => u.rol === 'vendedor' && u.activo).length
+    vendedores: usuarios.filter(u => u.rol === 'vendedor' && u.activo).length,
+    contadores: usuarios.filter(u => u.rol === 'contador' && u.activo).length
   };
 
   return (
@@ -380,6 +382,7 @@ function ModalUsuario({ modal, onClose, onSuccess }) {
                   {datos.rol === 'administrador' && '⚡ Acceso total: puede gestionar usuarios, ver metricas y registrar ventas.'}
                   {datos.rol === 'tecnico' && '🔧 Registra reparaciones y consulta historial de dispositivos.'}
                   {datos.rol === 'vendedor' && '🛒 Registra ventas y consulta clientes.'}
+                  {datos.rol === 'contador' && '💰 Acceso al dashboard financiero, reportes y transacciones. Puede exportar a Excel/PDF.'}
                 </div>
               </div>
             </div>

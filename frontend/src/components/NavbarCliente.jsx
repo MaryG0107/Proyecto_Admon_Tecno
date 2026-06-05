@@ -1,5 +1,6 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import CampanaNotificaciones from './CampanaNotificaciones';
 
 export default function NavbarCliente() {
   const { usuario, logout } = useAuth();
@@ -26,8 +27,9 @@ export default function NavbarCliente() {
           <Link to="/dashboard" className="navbar-brand text-white fw-bold">
             🌸 Florycell Loyal
           </Link>
-          <div className="d-flex align-items-center text-white">
-            <span className="me-3 d-none d-md-inline">
+          <div className="d-flex align-items-center text-white gap-2">
+            <CampanaNotificaciones />
+            <span className="me-2 d-none d-md-inline">
               Hola, <strong>{usuario?.nombre}</strong>
             </span>
             <button className="btn btn-sm btn-outline-light" onClick={handleLogout}>

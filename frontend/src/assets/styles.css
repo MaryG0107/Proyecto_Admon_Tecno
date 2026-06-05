@@ -1,19 +1,29 @@
 /**
  * Estilos globales Florycell Loyal
- * Paleta: azul marino, terracota (coral) y verde sage
+ * Paleta NUEVA: Rosa floral (marca) + Dorado (premium) + Azul marino (texto/contraste)
  */
 
 :root {
-  --florycell-primary: #1a2e4a;        /* Azul marino */
-  --florycell-primary-light: #2c4870;
-  --florycell-accent: #c87856;         /* Terracota (acentos, puntos) */
-  --florycell-accent-light: #d49070;
-  --florycell-secondary: #7a9e7e;      /* Verde sage */
-  --florycell-bg: #f5f5f0;             /* Beige claro */
-  --florycell-surface: #ffffff;
-  --florycell-text: #2c2c2a;
-  --florycell-text-muted: #6b7280;
-  --florycell-border: #e5e5e5;
+  /* Paleta principal Florycell - inspirada en flor */
+  --florycell-primary: #B5275C;        /* Rosa profundo Florycell (marca) */
+  --florycell-primary-light: #D14A7E;   /* Rosa medio */
+  --florycell-primary-dark: #8A1D47;    /* Rosa oscuro */
+
+  --florycell-accent: #D4A574;         /* Dorado calido (premium) */
+  --florycell-accent-light: #E8C49A;    /* Dorado claro */
+
+  --florycell-secondary: #2C3E5C;      /* Azul marino (texto/contraste) */
+  --florycell-secondary-light: #4A5F80;
+
+  --florycell-success: #4CAF50;
+  --florycell-warning: #FFA726;
+  --florycell-info: #29B6F6;
+
+  --florycell-bg: #FFF5F7;             /* Rosa muy claro (fondo) */
+  --florycell-surface: #FFFFFF;
+  --florycell-text: #2C2C2A;
+  --florycell-text-muted: #6B7280;
+  --florycell-border: #F0E0E5;
 }
 
 body {
@@ -86,7 +96,7 @@ body {
 .badge-nivel.bronce { background: #cd7f32; color: white; }
 .badge-nivel.plata { background: #a8a9ad; color: white; }
 .badge-nivel.oro { background: #d4af37; color: white; }
-.badge-nivel.platino { background: #1a2e4a; color: white; border: 2px solid #d4af37; }
+.badge-nivel.platino { background: #B5275C; color: white; border: 2px solid #d4af37; }
 
 /* Card de recomendacion IA */
 .card-recomendacion {
@@ -284,3 +294,660 @@ body {
   animation: spin 0.8s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== ANIMACIONES V3 ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+.fade-in { animation: fadeIn 0.4s ease-out; }
+.fade-in-up { animation: fadeInUp 0.5s ease-out; }
+.slide-in-right { animation: slideInRight 0.4s ease-out; }
+.scale-in { animation: scaleIn 0.3s ease-out; }
+.pulse { animation: pulse 2s infinite; }
+.bounce { animation: bounce 1s; }
+
+.fade-in-up-1 { animation: fadeInUp 0.5s ease-out 0.0s both; }
+.fade-in-up-2 { animation: fadeInUp 0.5s ease-out 0.1s both; }
+.fade-in-up-3 { animation: fadeInUp 0.5s ease-out 0.2s both; }
+.fade-in-up-4 { animation: fadeInUp 0.5s ease-out 0.3s both; }
+.fade-in-up-5 { animation: fadeInUp 0.5s ease-out 0.4s both; }
+
+/* Hover effects en cards */
+.card-florycell {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-florycell.hoverable:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+/* Botones con efecto */
+.btn {
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* Badge contador con pulsacion */
+.badge-notif {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #dc3545;
+  color: white;
+  border-radius: 50%;
+  min-width: 18px;
+  height: 18px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  animation: pulse 2s infinite;
+}
+
+/* Dropdown de notificaciones */
+.notif-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: white;
+  border: 1px solid var(--florycell-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  width: 360px;
+  max-height: 480px;
+  overflow-y: auto;
+  z-index: 1000;
+  animation: fadeInUp 0.2s ease-out;
+}
+
+.notif-item {
+  padding: 12px;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  display: flex;
+  gap: 10px;
+}
+.notif-item:hover { background: #f9f9f9; }
+.notif-item.no-leida { background: #fff8f3; border-left: 3px solid var(--florycell-accent); }
+.notif-item .notif-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Card recompensa con animacion al hover */
+.card-recompensa {
+  transition: all 0.2s ease;
+}
+.card-recompensa:not(.bloqueada):hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(200, 120, 86, 0.2);
+}
+
+/* Niveles de lealtad con colores */
+.nivel-card {
+  border-radius: 12px;
+  padding: 1rem;
+  color: white;
+  transition: transform 0.2s ease;
+}
+.nivel-card:hover { transform: scale(1.02); }
+.nivel-bronce { background: linear-gradient(135deg, #cd7f32 0%, #b87333 100%); }
+.nivel-plata { background: linear-gradient(135deg, #a8a9ad 0%, #8a8b8e 100%); }
+.nivel-oro { background: linear-gradient(135deg, #d4af37 0%, #b59225 100%); }
+.nivel-platino { background: linear-gradient(135deg, #2c3e50 0%, #B5275C 100%); }
+
+/* Progress bar con animacion */
+.progress {
+  overflow: hidden;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.3);
+}
+.progress-bar {
+  transition: width 1s ease-out;
+  background: white !important;
+}
+
+/* Loader skeleton */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Validacion de canje - escaner */
+.codigo-input {
+  font-family: 'Courier New', monospace;
+  font-size: 1.5rem;
+  letter-spacing: 3px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.canje-resultado {
+  animation: scaleIn 0.4s ease-out;
+}
+
+/* ===== V4: LOGIN ANIMADO ===== */
+.auth-container {
+  position: relative;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #B5275C 0%, #D14A7E 50%, #D4A574 100%);
+  overflow: hidden;
+}
+
+.auth-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.05) 1px, transparent 1px),
+    radial-gradient(circle at 80% 70%, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 60px 60px, 80px 80px;
+  animation: drift 30s linear infinite;
+  z-index: 0;
+}
+
+@keyframes drift {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to { transform: translate(-30px, -30px) rotate(360deg); }
+}
+
+/* Flores flotantes en el fondo */
+.auth-container::after {
+  content: '🌸';
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  font-size: 4rem;
+  opacity: 0.08;
+  animation: float 8s ease-in-out infinite;
+  z-index: 0;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(15deg); }
+}
+
+.auth-flower-bg {
+  position: absolute;
+  font-size: 5rem;
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.auth-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  z-index: 1;
+  animation: scaleIn 0.5s ease-out;
+}
+
+/* ===== V4: KPI Cards con gradientes ===== */
+.kpi-card-v4 {
+  background: white;
+  border-radius: 16px;
+  padding: 1.25rem;
+  border: none;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.kpi-card-v4::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--florycell-primary), var(--florycell-accent));
+}
+
+.kpi-card-v4:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+}
+
+.kpi-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.kpi-gradient-primary { background: linear-gradient(135deg, #B5275C 0%, #D14A7E 100%); }
+.kpi-gradient-accent { background: linear-gradient(135deg, #D4A574 0%, #E8C49A 100%); }
+.kpi-gradient-success { background: linear-gradient(135deg, #28a745 0%, #5a8a6b 100%); }
+.kpi-gradient-warning { background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%); }
+.kpi-gradient-info { background: linear-gradient(135deg, #17a2b8 0%, #138496 100%); }
+.kpi-gradient-purple { background: linear-gradient(135deg, #6f42c1 0%, #5a32a3 100%); }
+.kpi-gradient-pink { background: linear-gradient(135deg, #e83e8c 0%, #c2185b 100%); }
+
+/* ===== V4: Avatar de cliente ===== */
+.avatar-cliente {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  flex-shrink: 0;
+}
+
+.avatar-picker {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.avatar-option {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+  color: white;
+  font-size: 1.3rem;
+}
+
+.avatar-option:hover { transform: scale(1.1); }
+.avatar-option.selected {
+  border-color: var(--florycell-accent);
+  box-shadow: 0 0 0 3px rgba(200, 120, 86, 0.3);
+}
+
+.color-picker {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 8px;
+}
+
+.color-option {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.2s ease;
+}
+
+.color-option:hover { transform: scale(1.15); }
+.color-option.selected {
+  border-color: #B5275C;
+  box-shadow: 0 0 0 3px rgba(26, 46, 74, 0.3);
+}
+
+/* ===== V4: Estado de inactividad ===== */
+.estado-activo { color: #28a745; background: rgba(40, 167, 69, 0.1); }
+.estado-en_riesgo { color: #ffc107; background: rgba(255, 193, 7, 0.1); }
+.estado-inactivo { color: #fd7e14; background: rgba(253, 126, 20, 0.1); }
+.estado-muy_inactivo { color: #dc3545; background: rgba(220, 53, 69, 0.1); }
+
+/* ===== V4: Filtros de rango de fechas ===== */
+.btn-rango {
+  border: 1px solid var(--florycell-border);
+  background: white;
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-rango:hover { background: #f5f5f5; }
+.btn-rango.active {
+  background: var(--florycell-primary);
+  color: white;
+  border-color: var(--florycell-primary);
+}
+
+/* ===== V4: Estados de reparacion ===== */
+.estado-reparacion {
+  padding: 0.25rem 0.75rem;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+.rep-recibido { background: #e3f2fd; color: #1976d2; }
+.rep-diagnosticando { background: #fff3e0; color: #f57c00; }
+.rep-en_reparacion { background: #fff9c4; color: #f9a825; }
+.rep-esperando_repuesto { background: #ffebee; color: #c62828; }
+.rep-listo { background: #c8e6c9; color: #2e7d32; }
+.rep-entregado { background: #e0e0e0; color: #424242; }
+
+/* ===== V4: Banner rotativo en dashboard cliente ===== */
+.hero-cliente {
+  background: linear-gradient(135deg, #D4A574 0%, #E8C49A 50%, #B5275C 100%);
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+  border-radius: 20px;
+  padding: 1.5rem;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.hero-cliente::after {
+  content: '🌸';
+  position: absolute;
+  right: -20px;
+  bottom: -30px;
+  font-size: 10rem;
+  opacity: 0.1;
+  transform: rotate(-15deg);
+}
+
+/* ===== V4: Accesos rápidos ===== */
+.acceso-rapido {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+  text-decoration: none;
+  color: inherit;
+}
+
+.acceso-rapido:hover {
+  border-color: var(--florycell-accent);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  text-decoration: none;
+  color: inherit;
+}
+
+.acceso-rapido-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.5rem;
+  font-size: 1.5rem;
+  color: white;
+}
+
+/* ===== V4: Marca de agua sutil de fondo ===== */
+.layout-cliente-bg {
+  position: relative;
+  min-height: 100vh;
+}
+
+.layout-cliente-bg::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Ctext x='10' y='40' font-size='20' fill='%23000' opacity='0.025'%3E🌸%3C/text%3E%3C/svg%3E");
+  background-size: 120px 120px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ===== V4: Info tooltip box ===== */
+.info-box {
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+  border-left: 4px solid #4caf50;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+.info-box-warning {
+  background: linear-gradient(135deg, #fff3cd 0%, #ffe69c 100%);
+  border-left: 4px solid #ffc107;
+}
+
+/* ===== V4: Sidebar admin renovado ===== */
+.sidebar-admin {
+  background: linear-gradient(180deg, #B5275C 0%, #D14A7E 100%);
+  color: white;
+  padding: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 0 12px rgba(0,0,0,0.1);
+}
+
+.sidebar-admin a {
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.2s ease;
+  position: relative;
+  border-left: 3px solid transparent;
+}
+
+.sidebar-admin a:hover {
+  background: rgba(255,255,255,0.05);
+  color: white;
+}
+
+.sidebar-admin a.active {
+  background: rgba(200, 120, 86, 0.15);
+  color: white;
+  border-left-color: var(--florycell-accent);
+}
+
+/* Animación flotante para iconos del dashboard cliente */
+.icon-floating {
+  animation: float-icon 3s ease-in-out infinite;
+}
+@keyframes float-icon {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ===== V5: LOGIN CON EFECTO 3D ===== */
+
+/* Reemplazar auth-container con efecto mas avanzado */
+.auth-container {
+  position: relative;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #B5275C 0%, #D14A7E 30%, #D4A574 70%, #B5275C 100%);
+  background-size: 300% 300%;
+  animation: gradient-shift-3d 15s ease infinite;
+  overflow: hidden;
+  perspective: 1000px;
+}
+
+@keyframes gradient-shift-3d {
+  0%, 100% { background-position: 0% 50%; }
+  25% { background-position: 100% 50%; }
+  50% { background-position: 100% 100%; }
+  75% { background-position: 0% 100%; }
+}
+
+/* Orbes 3D que flotan */
+.orb-3d {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orb-3d-1 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, #D4A574 0%, transparent 70%);
+  top: -50px; left: -50px;
+  animation: orbit-1 20s ease-in-out infinite;
+}
+
+.orb-3d-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, #B5275C 0%, transparent 70%);
+  bottom: -100px; right: -100px;
+  animation: orbit-2 25s ease-in-out infinite;
+}
+
+.orb-3d-3 {
+  width: 250px; height: 250px;
+  background: radial-gradient(circle, #E8C49A 0%, transparent 70%);
+  top: 50%; left: 60%;
+  animation: orbit-3 18s ease-in-out infinite;
+}
+
+@keyframes orbit-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(100px, 50px) scale(1.2); }
+  66% { transform: translate(-50px, 100px) scale(0.9); }
+}
+
+@keyframes orbit-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-150px, -80px) scale(1.3); }
+}
+
+@keyframes orbit-3 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(80px, -100px) rotate(180deg); }
+}
+
+/* Particulas brillantes que flotan */
+.particle {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  box-shadow: 0 0 10px rgba(255,255,255,0.8);
+}
+
+@keyframes particle-float {
+  0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-10vh) translateX(50px); opacity: 0; }
+}
+
+/* Auth card con efecto glassmorphism mas transparente */
+.auth-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border-radius: 24px;
+  box-shadow:
+    0 25px 80px rgba(0,0,0,0.4),
+    0 0 0 1px rgba(255,255,255,0.2),
+    inset 0 1px 0 rgba(255,255,255,0.5);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  z-index: 10;
+  animation: card-entrance 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+/* Inputs adaptados para fondo translucido */
+.auth-card .form-control {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+.auth-card .form-control:focus {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+@keyframes card-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(50px) rotateX(-15deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0) scale(1);
+  }
+}
+
+/* Logo con efecto 3D */
+.logo-3d {
+  display: inline-block;
+  animation: logo-bounce 3s ease-in-out infinite;
+  filter: drop-shadow(0 8px 12px rgba(200, 120, 86, 0.4));
+}
+
+@keyframes logo-bounce {
+  0%, 100% { transform: translateY(0) rotateY(0deg); }
+  50% { transform: translateY(-10px) rotateY(360deg); }
+}

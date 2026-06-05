@@ -7,8 +7,8 @@ const { verificarToken, soloCliente } = require('../middlewares/auth');
 router.get('/productos', prod.listarProductos);
 router.get('/productos/categorias', prod.listarCategorias);
 
-// Recompensas: lectura pública, canje requiere ser cliente
-router.get('/recompensas', prod.listarRecompensas);
+// Recompensas: requiere autenticacion para calcular puede_canjear correctamente
+router.get('/recompensas', verificarToken, prod.listarRecompensas);
 router.post('/recompensas/canjear', verificarToken, soloCliente, prod.canjearRecompensa);
 router.get('/recompensas/mis-canjes', verificarToken, soloCliente, prod.misCanjes);
 

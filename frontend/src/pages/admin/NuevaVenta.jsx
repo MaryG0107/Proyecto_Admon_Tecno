@@ -7,6 +7,7 @@ export default function NuevaVenta() {
   const navigate = useNavigate();
   const [clientes, setClientes] = useState([]);
   const [productos, setProductos] = useState([]);
+  const [tecnicos, setTecnicos] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [enviando, setEnviando] = useState(false);
   const [exito, setExito] = useState(null);
@@ -17,7 +18,8 @@ export default function NuevaVenta() {
     items: [],
     descuento: 0,
     metodo_pago: 'efectivo',
-    observaciones: ''
+    observaciones: '',
+    tecnico_id: ''
   });
   const [busquedaProducto, setBusquedaProducto] = useState('');
 
@@ -27,12 +29,20 @@ export default function NuevaVenta() {
 
   const cargarDatos = async () => {
     try {
-      const [c, p] = await Promise.all([
+      const [c, p, t] = await Promise.all([
         adminService.clientes(),
-        catalogoService.productos()
+        catalogoService.productos(),
+        adminService.listarTecnicos().catch((e) => {
+          console.error('Error al cargar tecnicos:', e.response?.data || e.message);
+          return { data: [] };
+        })
       ]);
       if (c.success) setClientes(c.data);
       if (p.success) setProductos(p.data);
+      if (t.success) {
+        console.log('Tecnicos cargados:', t.data?.length || 0);
+        setTecnicos(t.data || []);
+      }
     } finally {
       setCargando(false);
     }
@@ -107,7 +117,8 @@ export default function NuevaVenta() {
         items,
         descuento: parseFloat(venta.descuento || 0),
         metodo_pago: venta.metodo_pago,
-        observaciones: venta.observaciones
+        observaciones: venta.observaciones,
+        tecnico_id: venta.tecnico_id ? parseInt(venta.tecnico_id) : undefined
       });
       if (res.success) {
         setExito(res.data);
@@ -151,7 +162,7 @@ export default function NuevaVenta() {
           <div className="mt-4 d-flex gap-2 justify-content-center">
             <button className="btn btn-florycell" onClick={() => {
               setExito(null);
-              setVenta({ cliente_id: '', tipo: 'compra', items: [], descuento: 0, metodo_pago: 'efectivo', observaciones: '' });
+              setVenta({ cliente_id: '', tipo: 'compra', items: [], descuento: 0, metodo_pago: 'efectivo', observaciones: '', tecnico_id: '' });
             }}>
               Nueva venta
             </button>
@@ -183,7 +194,9 @@ export default function NuevaVenta() {
                     required
                   >
                     <option value="">Seleccionar cliente...</option>
-                    {clientes.map(c => (
+                    {clientes
+                      .filter(c => c.activo !== false)
+                      .map(c => (
                       <option key={c.id} value={c.id}>
                         {c.nombre_completo} · {c.telefono} · {c.nivel_lealtad}
                       </option>
@@ -203,6 +216,36 @@ export default function NuevaVenta() {
                   </select>
                 </div>
               </div>
+
+              {/* Selector de tecnico (solo si es reparacion/mixta) */}
+              {(venta.tipo === 'reparacion' || venta.tipo === 'mixta') && (
+                <div className="mt-3 p-3 scale-in" style={{
+                  background: 'linear-gradient(135deg, #fff3cd 0%, #ffe69c 100%)',
+                  borderRadius: 8, border: '1px solid #ffc107'
+                }}>
+                  <label className="form-label small fw-bold">
+                    <i className="bi bi-tools"></i> Asignar tecnico
+                    <small className="text-muted ms-2">(se notificara automaticamente)</small>
+                  </label>
+                  {tecnicos.length === 0 ? (
+                    <div className="alert alert-warning small mb-0">
+                      <i className="bi bi-exclamation-triangle"></i> No hay tecnicos registrados.
+                      Crea uno en Usuarios para poder asignar reparaciones.
+                    </div>
+                  ) : (
+                    <select className="form-select"
+                            value={venta.tecnico_id}
+                            onChange={(e) => setVenta({ ...venta, tecnico_id: e.target.value })}>
+                      <option value="">Auto-asignar (primer tecnico disponible)</option>
+                      {tecnicos.map(t => (
+                        <option key={t.id} value={t.id}>
+                          {t.nombre} ({t.reparaciones_activas} reparaciones activas)
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Buscador de productos */}
